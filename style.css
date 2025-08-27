@@ -1,0 +1,610 @@
+/*
+  Estilos principais para o site da Máquina Digital.
+  A paleta de cores e a tipografia foram inspiradas no perfil
+  @maquinadigitalmarketing, combinando fundo escuro com detalhes em
+  amarelo vibrante. Todas as páginas compartilham esta folha de estilos
+  para manter consistência visual e responsividade.
+*/
+
+:root {
+    --primary-color: #e5e217; /* amarelo vibrante inspirado no logo */
+    --primary-dark: #2c2c2c;  /* cinza escuro para caixas e cartões */
+    --secondary-color: #141414; /* fundo principal */
+    --accent-color: #d23d3d;  /* cor de destaque sutil */
+    --light-color: #f5f5f5;
+    --text-dark: #222;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+        Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    line-height: 1.6;
+    background-color: var(--secondary-color);
+    color: var(--light-color);
+    padding-top: 80px; /* espaço para o cabeçalho fixo */
+}
+
+a {
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Cabeçalho e navegação */
+header {
+    background-color: var(--secondary-color);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.logo img {
+    height: 50px;
+}
+
+nav {
+    position: relative;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--light-color);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+    color: var(--primary-color);
+}
+
+/* Botão para menu mobile */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 0.3rem;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: var(--light-color);
+    transition: all 0.3s;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: var(--secondary-color);
+        flex-direction: column;
+        width: 200px;
+        text-align: right;
+        display: none;
+        padding: 1rem;
+    }
+    .nav-links.open {
+        display: flex;
+    }
+    .menu-toggle {
+        display: flex;
+    }
+}
+
+/* Hero section */
+.hero {
+    height: 80vh;
+    background-image: url('../assets/digital_marketing.png');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--light-color);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 80%;
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content .hero-sub {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: var(--light-color);
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 30px;
+    text-decoration: none;
+    color: var(--secondary-color);
+    background: var(--primary-color);
+    font-weight: bold;
+    transition: background 0.3s, color 0.3s;
+}
+
+.btn:hover {
+    background: var(--light-color);
+    color: var(--secondary-color);
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+    .hero-content .hero-sub {
+        font-size: 1rem;
+    }
+}
+
+/* Services preview */
+.services-preview {
+    padding: 4rem 0;
+    background: var(--secondary-color);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.service-card {
+    background: var(--primary-dark);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-card .image {
+    width: 100%;
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+}
+
+.service-card .content {
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.service-card p {
+    font-size: 0.9rem;
+    color: var(--light-color);
+    margin-bottom: 1rem;
+    flex-grow: 1;
+}
+
+.btn-link {
+    font-weight: bold;
+    color: var(--primary-color);
+    text-decoration: none;
+    align-self: flex-start;
+}
+
+.btn-link:hover {
+    text-decoration: underline;
+}
+
+/* About section on home */
+.about-section {
+    padding: 4rem 0;
+    background: var(--primary-dark);
+}
+
+.about-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: center;
+}
+
+.about-text {
+    flex: 1;
+    min-width: 300px;
+    color: var(--light-color);
+    line-height: 1.5;
+}
+
+.about-text h2 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 2rem;
+}
+
+.about-text h3 {
+    color: var(--primary-color);
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.4rem;
+}
+
+.about-image {
+    flex: 1;
+    min-width: 300px;
+    height: 360px;
+    background-image: url('../assets/automation.png');
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+    .about-grid {
+        flex-direction: column;
+    }
+    .about-image {
+        height: 250px;
+    }
+}
+
+/* Packages preview */
+.packages-preview {
+    padding: 4rem 0;
+    background: var(--secondary-color);
+}
+
+.packages-preview h2 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+}
+
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.package-card {
+    background: var(--primary-dark);
+    border-radius: 10px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: transform 0.3s;
+}
+
+.package-card:hover {
+    transform: translateY(-5px);
+}
+
+.package-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.4rem;
+}
+
+.package-card .price {
+    font-size: 1.5rem;
+    color: var(--light-color);
+    margin-bottom: 0.5rem;
+}
+
+.package-card ul {
+    list-style: none;
+    margin-bottom: 1rem;
+    color: var(--light-color);
+}
+
+.package-card ul li {
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+}
+
+.package-card .btn {
+    align-self: stretch;
+    text-align: center;
+}
+
+/* Call to action */
+.cta {
+    background: var(--primary-color);
+    color: var(--secondary-color);
+    padding: 3rem 1rem;
+    text-align: center;
+}
+
+.cta h2 {
+    margin-bottom: 1rem;
+    font-size: 2rem;
+}
+
+.cta p {
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.cta .btn {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.cta .btn:hover {
+    background: var(--primary-dark);
+    color: var(--light-color);
+}
+
+/* Footer */
+footer {
+    background: var(--secondary-color);
+    color: var(--light-color);
+    padding: 2rem 0;
+}
+
+footer .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+footer .column {
+    flex: 1;
+    min-width: 200px;
+}
+
+footer .column h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+footer .column ul {
+    list-style: none;
+}
+
+footer .column ul li a {
+    color: var(--light-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 0.3rem;
+}
+
+footer .column ul li a:hover {
+    text-decoration: underline;
+}
+
+footer .column p {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+footer .copyright {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.8rem;
+}
+
+/* Page header section used in internal pages */
+.page-header {
+    position: relative;
+    height: 50vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    color: var(--light-color);
+}
+
+.page-header-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.page-header .container {
+    position: relative;
+    z-index: 2;
+}
+
+.page-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.page-header p {
+    font-size: 1.1rem;
+}
+
+/* Page content sections */
+.page-content {
+    padding: 4rem 0;
+    background: var(--secondary-color);
+}
+
+.page-content h2 {
+    color: var(--primary-color);
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.6rem;
+}
+
+.page-content p {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    color: var(--light-color);
+    line-height: 1.6;
+}
+
+/* Service detail sections (services page) */
+.service-detail {
+    padding: 4rem 0;
+    background: var(--primary-dark);
+}
+
+.detail-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: center;
+}
+
+.detail-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.detail-text h2 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+}
+
+.detail-text p {
+    margin-bottom: 1rem;
+    color: var(--light-color);
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.detail-image {
+    flex: 1;
+    min-width: 300px;
+    height: 350px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+}
+
+.reverse .detail-grid {
+    flex-direction: row-reverse;
+}
+
+@media (max-width: 768px) {
+    .service-detail {
+        padding: 3rem 0;
+    }
+    .detail-grid {
+        flex-direction: column;
+    }
+    .detail-image {
+        height: 250px;
+    }
+    .detail-text h2 {
+        font-size: 1.6rem;
+    }
+}
+
+/* Animação simples para alternar mensagens no hero */
+.fade-out {
+    animation: fadeOut 0.5s forwards;
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+/* Formulário de contato */
+.contact-form {
+    max-width: 600px;
+    margin-top: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 0.3rem;
+    font-size: 0.9rem;
+    color: var(--primary-color);
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 0.8rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    background: var(--primary-dark);
+    color: var(--light-color);
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: 2px solid var(--primary-color);
+}
